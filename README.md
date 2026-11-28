@@ -1,5 +1,7 @@
 # Data Workflow Tools — free local utilities
 
+**[Visit the website and try the free browser tools](https://data-workflow-tools.pages.dev/?utm_source=github&utm_medium=readme&utm_campaign=website_launch)**
+
 Check a CSV's structure before merging or handing it to someone else. This free, local Python utility counts logical records, columns, uneven row widths and whitespace-only cells. It prints counts rather than field values or column names, does not modify the input, and makes no network requests. No sign-up, external packages or payment required.
 
 ## Free browser calculator
@@ -66,4 +68,4 @@ Created with AI assistance and tested using synthetic data. No customer data is 
 
 ## Website deployment
 
-The static site lives in [`site/`](site/). Deploy it using a commercial-compatible static host such as Cloudflare Pages, not GitHub Pages (which restricts commercial storefront hosting). Connect only this repository, production branch `main`, framework preset None, no build command, output directory `site`. Use the free plan and keep all payments on Gumroad. The site contains two local browser tools, ten current product listings and seven public guides/samples. It does not require server functions, payment collection, secrets, or a database. Once deployed, verify the actual public URL and update canonical/sitemap metadata before submitting it to directories. No live hosting has been verified yet.
+The static site lives in [`site/`](site/). Deploy it using a commercial-compatible static host such as Cloudflare Pages, not GitHub Pages (which restricts commercial storefront hosting). Connect only this repository, production branch `main`, framework preset None, no build command, output directory `site`. Use the free plan and keep all payments on Gumroad. The site contains two local browser tools, ten current product listings and seven public guides/samples. It does not require server functions, payment collection, secrets, or a database. Cloudflare reported successful initial deployment at https://data-workflow-tools.pages.dev/ on 2026-11-28. Canonical and sitemap configuration are maintained in `site/`. Independent public reachability and browser interaction checks are required before claiming full live acceptance.
