@@ -36,4 +36,6 @@ Use synthetic data for public examples and never include sensitive values in pub
 
 [Data Handoff Field Kit](https://zhuanzhu.gumroad.com/l/psxtnv?utm_source=github&utm_medium=tutorial&utm_campaign=csv_rules) provides editable manual delivery and reconciliation templates.
 
+If you also need merging and key-based comparison, the [CSV Data Workflow Bundle](https://zhuanzhu.gumroad.com/l/sfscjf?utm_source=github&utm_medium=tutorial&utm_campaign=csv_bundle) combines four existing products. It includes separate browser, Python and documentation tools, not a unified app.
+
 Both are optional commercial links from the same creator. The worked example and free structural checker require no purchase. Prepared with AI assistance; independently verify important results.
