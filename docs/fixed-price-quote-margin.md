@@ -37,4 +37,6 @@ Optional paid companion: [Scope Change Decision Kit](https://zhuanzhu.gumroad.co
 
 Optional paid calculator: [Fixed-Price Quote Calculator](https://zhuanzhu.gumroad.com/l/lfils?utm_source=github&utm_medium=tutorial&utm_campaign=quote_margin), a Python source-and-guide kit for conservative cent-rounded estimates. The calculator reserves one extra cent before division, so its worked example returns $362.16 rather than the simple lower bound of $362.15 above.
 
+If both paid workflows are useful to you, the [Freelancer Pricing & Scope Bundle](https://zhuanzhu.gumroad.com/l/thofo?utm_source=github&utm_medium=tutorial&utm_campaign=freelancer_bundle) contains the quote calculator source and scope-change templates for $9.99. The free calculator above remains independently usable.
+
 These links are commercial; the calculation above is free. This is a synthetic operational example, not financial, tax or legal advice. Prepared with AI assistance.
