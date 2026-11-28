@@ -27,6 +27,9 @@ These are commercial links; the free utility works independently. The paid tools
 - [Scope Change Decision Kit — $7.99](https://zhuanzhu.gumroad.com/l/ihnxdf?utm_source=github&utm_medium=readme&utm_campaign=csv_preflight): editable Markdown project change templates.
 - [Experiment Run & Traceability Kit — $9.99](https://zhuanzhu.gumroad.com/l/swgrnu?utm_source=github&utm_medium=readme&utm_campaign=csv_preflight): editable Markdown research-record templates.
 
+- [CSV Rule Check — $9.99](https://zhuanzhu.gumroad.com/l/zdogua?utm_source=github&utm_medium=readme&utm_campaign=csv_preflight): Python source and guide for validating required values, unique identifiers, decimal ranges and allowed values.
+- [Fixed-Price Quote Calculator — $5.99](https://zhuanzhu.gumroad.com/l/lfils?utm_source=github&utm_medium=readme&utm_campaign=quote_margin): Python source and guide for cost-based quotes and target profit margins.
+
 ## Tests
 
 ```sh
