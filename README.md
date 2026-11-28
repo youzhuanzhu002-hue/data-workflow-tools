@@ -34,3 +34,7 @@ python -m unittest -v
 ```
 
 Created with AI assistance and tested using synthetic data. No customer data is included. See LICENSE for the free utility's license; paid products are separate.
+
+## Practical tutorial
+
+- [How to check a CSV before merging it](docs/check-csv-before-merging.md): a reproducible example, report interpretation, and next-step workflows.
