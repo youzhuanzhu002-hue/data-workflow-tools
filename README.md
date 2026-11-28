@@ -38,3 +38,5 @@ Created with AI assistance and tested using synthetic data. No customer data is 
 ## Practical tutorial
 
 - [How to check a CSV before merging it](docs/check-csv-before-merging.md): a reproducible example, report interpretation, and next-step workflows.
+- [Compare two CSV snapshots by ID](docs/compare-csv-snapshots-by-id.md): key choice, matching, and row-count reconciliation.
+- [Fixed-price freelance quotes: margin vs. markup](docs/fixed-price-quote-margin.md): a worked fee and profit calculation, with scope-management guidance.
