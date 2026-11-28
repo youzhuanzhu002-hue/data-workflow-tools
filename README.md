@@ -1,8 +1,12 @@
-# Data Workflow Tools — free CSV preflight
+# Data Workflow Tools — free local utilities
 
 Check a CSV's structure before merging or handing it to someone else. This free, local Python utility counts logical records, columns, uneven row widths and whitespace-only cells. It prints counts rather than field values or column names, does not modify the input, and makes no network requests. No sign-up, external packages or payment required.
 
-## Quick start
+## Free browser calculator
+
+[Margin vs. Markup Calculator](tools/margin-markup.html) is a free standalone HTML tool. Open the file on GitHub, use its download/raw-file option to save the HTML, then open the downloaded file in a recent browser. It calculates gross profit, margin and markup from cost and selling price without sending data anywhere. No Python installation needed. Core arithmetic and input checks passed 215 assertions in a JavaScript runtime; independent browser/device testing is pending. See the [worked pricing tutorial](docs/fixed-price-quote-margin.md) for interpretation.
+
+## CSV Preflight: quick start
 
 Requirements: Python 3.10+, UTF-8 comma-delimited CSV with a header, at most 10,000,000 bytes and 500 columns. The file must remain unchanged during inspection. Python's CSV parser also applies its default field-size limit.
 
