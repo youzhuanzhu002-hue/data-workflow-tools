@@ -19,6 +19,10 @@ To target a margin of 20%, require P − 253 − (0.10P + 0.50) ≥ 0.20P.
 
 Therefore P ≥ 253.50 / 0.70, approximately $362.142857. Rounding up to cents gives $362.15 before considering fee-rounding rules. If the fee is rounded upward to cents, the fee is $36.72 and the profit is $72.43, exactly 20% of $362.15.
 
+## Free interactive calculator
+
+Download [Margin vs. Markup Calculator](../tools/margin-markup.html) and open the HTML locally in a browser. Enter the total cost and selling price to check gross profit, margin and markup; include any known fees in your cost. The free calculator does not estimate fees automatically or solve for a target price.
+
 ## Do not confuse markup and margin
 
 A 20% markup on $253 is $303.60. The illustrative fee would be $30.86 if rounded upward, leaving $19.74 profit, only about 6.50% of the sale price.
