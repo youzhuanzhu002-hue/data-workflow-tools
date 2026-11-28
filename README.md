@@ -63,3 +63,7 @@ Created with AI assistance and tested using synthetic data. No customer data is 
 - [Compare two CSV snapshots by ID](docs/compare-csv-snapshots-by-id.md): key choice, matching, and row-count reconciliation.
 - [Fixed-price freelance quotes: margin vs. markup](docs/fixed-price-quote-margin.md): a worked fee and profit calculation, with scope-management guidance.
 - [Validate a CSV with explicit rules](docs/validate-csv-with-rules.md): a worked example of required, unique, range and allowed-value checks.
+
+## Website deployment
+
+The static site lives in [`site/`](site/). Deploy it using a commercial-compatible static host such as Cloudflare Pages, not GitHub Pages (which restricts commercial storefront hosting). Connect only this repository, production branch `main`, framework preset None, no build command, output directory `site`. Use the free plan and keep all payments on Gumroad. The site contains two local browser tools, ten current product listings and seven public guides/samples. It does not require server functions, payment collection, secrets, or a database. Once deployed, verify the actual public URL and update canonical/sitemap metadata before submitting it to directories. No live hosting has been verified yet.
