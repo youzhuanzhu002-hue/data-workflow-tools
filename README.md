@@ -20,6 +20,14 @@ The example intentionally includes a row of the wrong width. Expected: 3 columns
 
 It does not validate data types, unique identifiers, business rules, duplicate records, correctness, security or compliance. Whitespace-only cells count as blank. Blank counts exclude uneven rows. A structurally consistent file can still contain invalid data. Do not share sensitive data or rely on this report as a certification. Tested on Linux; other operating systems are not independently verified.
 
+## Free worked samples and copy-ready forms
+
+- [Data delivery reconciliation](samples/data-handoff-sample.md): reconcile input, exclusions and output record counts.
+- [Project scope change record](samples/scope-change-sample.md): document a proposed change, price impact and pending approval.
+- [Experiment result traceability](samples/experiment-traceability-sample.md): connect synthetic run, raw file, processing and decision records.
+
+Each is an independently usable sample with fictional data, not the complete paid toolkit.
+
 ## Optional paid tools from the same creator
 
 These are commercial links; the free utility works independently. The paid tools have different workflows and are not necessary to run the free version.
