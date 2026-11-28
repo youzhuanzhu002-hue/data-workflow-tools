@@ -31,4 +31,6 @@ Write down the deliverables, acceptance criteria and included revision allowance
 
 Optional paid companion: [Scope Change Decision Kit](https://zhuanzhu.gumroad.com/l/ihnxdf?utm_source=github&utm_medium=tutorial&utm_campaign=quote_margin), an editable English Markdown set of project change templates and communication examples.
 
-This link is commercial; the calculation above is free. This is a synthetic operational example, not financial, tax or legal advice. Prepared with AI assistance.
+Optional paid calculator: [Fixed-Price Quote Calculator](https://zhuanzhu.gumroad.com/l/lfils?utm_source=github&utm_medium=tutorial&utm_campaign=quote_margin), a Python source-and-guide kit for conservative cent-rounded estimates. The calculator reserves one extra cent before division, so its worked example returns $362.16 rather than the simple lower bound of $362.15 above.
+
+These links are commercial; the calculation above is free. This is a synthetic operational example, not financial, tax or legal advice. Prepared with AI assistance.
