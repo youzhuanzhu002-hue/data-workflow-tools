@@ -1,1 +1,36 @@
-# data-workflow-tools
+# Data Workflow Tools — free CSV preflight
+
+Check a CSV's structure before merging or handing it to someone else. This free, local Python utility counts logical records, columns, uneven row widths and whitespace-only cells. It prints counts rather than field values or column names, does not modify the input, and makes no network requests. No sign-up, external packages or payment required.
+
+## Quick start
+
+Requirements: Python 3.10+, UTF-8 comma-delimited CSV with a header, at most 10,000,000 bytes and 500 columns. The file must remain unchanged during inspection. Python's CSV parser also applies its default field-size limit.
+
+```sh
+python csv_preflight.py example.csv
+```
+
+The example intentionally includes a row of the wrong width. Expected: 3 columns, 4 data records, 1 inconsistent-width record, blank counts `[0, 0, 1]` among the 3 matching-width records. Exit status 1 means review needed, 0 means no uneven widths found, 2 means input error. On systems where `python` is unavailable, use `python3`.
+
+## What this does not validate
+
+It does not validate data types, unique identifiers, business rules, duplicate records, correctness, security or compliance. Whitespace-only cells count as blank. Blank counts exclude uneven rows. A structurally consistent file can still contain invalid data. Do not share sensitive data or rely on this report as a certification. Tested on Linux; other operating systems are not independently verified.
+
+## Optional paid tools from the same creator
+
+These are commercial links; the free utility works independently. The paid tools have different workflows and are not necessary to run the free version.
+
+- [CSV Merge & Audit — $4.99](https://zhuanzhu.gumroad.com/l/aevqlb?utm_source=github&utm_medium=readme&utm_campaign=csv_preflight): browser-based local merge, exact deduplication and provenance export; Windows Chrome/Edge target.
+- [CSV Key Compare — $8.99](https://zhuanzhu.gumroad.com/l/afuwor?utm_source=github&utm_medium=readme&utm_campaign=csv_preflight): Python source and guide for comparing CSV snapshots by keys.
+- [Data Handoff Field Kit — $6.99](https://zhuanzhu.gumroad.com/l/psxtnv?utm_source=github&utm_medium=readme&utm_campaign=csv_preflight): editable Markdown workflow for data-delivery checks and reconciliation.
+- [File Integrity Manifest Kit — $6.99](https://zhuanzhu.gumroad.com/l/qhggy?utm_source=github&utm_medium=readme&utm_campaign=csv_preflight): Python source and guide for local file-manifest comparisons.
+- [Scope Change Decision Kit — $7.99](https://zhuanzhu.gumroad.com/l/ihnxdf?utm_source=github&utm_medium=readme&utm_campaign=csv_preflight): editable Markdown project change templates.
+- [Experiment Run & Traceability Kit — $9.99](https://zhuanzhu.gumroad.com/l/swgrnu?utm_source=github&utm_medium=readme&utm_campaign=csv_preflight): editable Markdown research-record templates.
+
+## Tests
+
+```sh
+python -m unittest -v
+```
+
+Created with AI assistance and tested using synthetic data. No customer data is included. See LICENSE for the free utility's license; paid products are separate.
