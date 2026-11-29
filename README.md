@@ -4,6 +4,10 @@
 
 Check a CSV's structure before merging or handing it to someone else. This free, local Python utility counts logical records, columns, uneven row widths and whitespace-only cells. It prints counts rather than field values or column names, does not modify the input, and makes no network requests. No sign-up, external packages or payment required.
 
+## Interactive CSV change audit (free)
+
+**[Explore the fixed-data CSV change audit](https://data-workflow-tools.pages.dev/examples/csv-key-audit/?utm_source=github&utm_medium=readme&utm_campaign=csv_key_audit_demo)** — click **Before**, **After**, and **Compare by ID** to see why reordered rows are not necessarily changes. It shows one each of added, removed, changed, and unchanged IDs, using fictional records only. No upload, signup or purchase is needed. For repeated comparisons of your own CSV files, the separately sold [CSV Key Compare Python source kit](https://zhuanzhu.gumroad.com/l/afuwor?utm_source=github&utm_medium=readme&utm_campaign=csv_key_audit_demo) is optional; Python 3.10+ and a terminal are required.
+
 ## Free browser calculator
 
 [Margin vs. Markup Calculator](tools/margin-markup.html) is a free standalone HTML tool. Open the file on GitHub, use its download/raw-file option to save the HTML, then open the downloaded file in a recent browser. It calculates gross profit, margin and markup from cost and selling price without sending data anywhere. No Python installation needed. Core arithmetic and input checks passed 215 assertions in a JavaScript runtime; independent browser/device testing is pending. See the [worked pricing tutorial](docs/fixed-price-quote-margin.md) for interpretation.
