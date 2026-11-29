@@ -1,0 +1,60 @@
+name: Initial search discovery notification
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/indexnow-initial.yml']
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: indexnow-initial
+  cancel-in-progress: true
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify deployed site and notify IndexNow once
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, time, urllib.request, urllib.error, urllib.parse, xml.etree.ElementTree as ET
+          host = "data-workflow-tools.pages.dev"
+          base = "https://" + host
+          key = "d4c4ae019d7944789f45bb07f6a21c3e"
+          key_url = base + "/" + key + ".txt"
+          def get(url):
+              with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent":"DataWorkflowTools-DeploymentCheck/1.0"}), timeout=8) as r:
+                  if r.status != 200 or urllib.parse.urlsplit(r.geturl()).hostname != host:
+                      raise RuntimeError("unexpected deployment response")
+                  return r.read(1000000)
+          for i in range(12):
+              try:
+                  if get(key_url).decode("utf-8").strip() == key:
+                      break
+              except (OSError, ValueError, RuntimeError):
+                  pass
+              if i == 11:
+                  raise SystemExit("Public verification file not ready; no notification sent")
+              time.sleep(10)
+          root = ET.fromstring(get(base + "/sitemap.xml"))
+          urls = [n.text for n in root.findall("{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+          if len(urls) != 10 or len(set(urls)) != 10:
+              raise SystemExit("Unexpected sitemap count; no notification sent")
+          for url in urls:
+              u = urllib.parse.urlsplit(url)
+              if u.scheme != "https" or u.netloc != host or u.query or u.fragment:
+                  raise SystemExit("Unexpected sitemap URL")
+              body = get(url).decode("utf-8")
+              if 'rel="canonical"' not in body or url not in body or 'noindex' in body.lower():
+                  raise SystemExit("Page canonical/indexability check failed: " + url)
+              print("Verified HTTP 200:", url, flush=True)
+          payload = {"host":host,"key":key,"keyLocation":key_url,"urlList":urls}
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=json.dumps(payload).encode("utf-8"), headers={"Content-Type":"application/json; charset=utf-8"}, method="POST")
+          try:
+              with urllib.request.urlopen(req, timeout=20) as r:
+                  print("IndexNow HTTP", r.status, "; notified", len(urls), "URLs. Not proof of indexing.", flush=True)
+                  if r.status not in (200,202):
+                      raise SystemExit("Unexpected submission response")
+          except urllib.error.HTTPError as e:
+              raise SystemExit("IndexNow rejected notification: HTTP " + str(e.code))
+          PY

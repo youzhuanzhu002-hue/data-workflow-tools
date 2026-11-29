@@ -1,0 +1,3 @@
+# Initial search discovery
+
+First notification of the existing 10 sitemap URLs using the official IndexNow protocol. The verification file is public by design, not a payment credential. Standard public-repository runner only; no secrets, paid API, recurring schedule, user data, or analytics trackers. A single push triggers deployment verification and one notification; manual dispatch is reserved for a failed initial submission, not routine resubmission. Check the Actions run and HTTP status before declaring a notification successful. HTTP 200/202 is not indexing, rankings, impressions, visits or revenue. See https://www.indexnow.org/documentation .
