@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>See a CSV change audit with a real example | Data Workflow Tools</title>
+<meta name="description" content="See how matching unique IDs avoids false CSV changes when row order changes. Explore a worked, synthetic before/after reconciliation.">
+<meta name="robots" content="index,follow"><link rel="canonical" href="https://data-workflow-tools.pages.dev/examples/csv-key-audit/">
+<meta property="og:type" content="article"><meta property="og:title" content="CSV audit example: changed, added, removed and unchanged records">
+<meta property="og:url" content="https://data-workflow-tools.pages.dev/examples/csv-key-audit/">
+<link rel="stylesheet" href="/style.css"><script src="/examples/csv-key-audit/demo.js" defer></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header><div class="wrap nav"><a class="brand" href="/"><span class="mark">DW</span> Data Workflow Tools</a><nav aria-label="Main"><a href="/#free">Free tools</a><a href="/#products">Products</a><a href="/#learn">Guides</a></nav></div></header>
+<main id="main" class="wrap reading section">
+<span class="eyebrow">INTERACTIVE EXAMPLE / SYNTHETIC DATA</span>
+<h1>Find real CSV changes, even after rows are reordered</h1>
+<p class="lead">Comparing lines can report false differences. This short walkthrough matches records by the original ID, then reports what was added, removed, changed or unchanged.</p>
+<p>This is an educational demonstration with four fixed sample IDs, not a CSV uploader or the full paid Python utility. No data is collected or sent.</p>
+<div class="tool">
+<h2>Run the worked example</h2>
+<p>Compare two snapshots of an imaginary orders export. The row order changes between exports, but that alone must not count as a modification.</p>
+<div class="actions" role="group" aria-label="Sample stages">
+<button id="show-before" class="secondary" type="button" aria-pressed="false">1. Before</button>
+<button id="show-after" class="secondary" type="button" aria-pressed="false">2. After</button>
+<button id="show-report" type="button" aria-pressed="true">3. Compare by ID</button>
+</div>
+<div id="example-output" role="status" aria-live="polite"><p>Loading the sample…</p></div>
+</div>
+<h2>What the comparison should tell us</h2>
+<p>ID <code>001</code> has a changed status. ID <code>002</code> is removed, ID <code>003</code> is unchanged, and ID <code>004</code> is added. The leading zeroes matter: <code>001</code> is a string identifier, not the number 1.</p>
+<p>A key-based reconciliation should satisfy both count checks: old rows = removed + changed + unchanged, and new rows = added + changed + unchanged. The sample has three old rows and three new rows.</p>
+<h2>Common mistakes before comparing</h2>
+<ul><li>Use a stable unique ID. Blank or duplicate IDs make one-to-one matching ambiguous.</li>
+<li>Compare actual field values only after matching IDs. A different order of rows or headers is not necessarily a data change.</li>
+<li>Agree on exact matching and ignored columns ahead of time. Do not silently strip text or lose zero-padded IDs.</li>
+<li>Keep both original files and the report for future auditing.</li></ul>
+<h2>Need to compare your own CSVs repeatedly?</h2>
+<p><a href="/tools/csv-preflight/">Try the free CSV structure checker</a> first. It checks record widths and blanks, not unique-key matching.</p>
+<p>The optional <a href="https://zhuanzhu.gumroad.com/l/afuwor?utm_source=website&amp;utm_medium=interactive_demo&amp;utm_campaign=csv_key_audit">CSV Key Compare source kit ($8.99)</a> includes a Python 3.10+ script and guide for comparing your own UTF-8 files by exact single or composite keys and exporting a JSON report. It requires a terminal; it is not a graphical application. The sample above is free and requires no purchase.</p>
+<p class="fine">This example uses synthetic records. Created with AI assistance and checked against the stated sample outcomes. Important real-world comparisons should be independently verified.</p>
+<p><a href="/guides/compare-csv-snapshots-by-id/">Read the detailed worked guide</a> · <a href="/">All free tools and products</a></p>
+</main><footer><div class="wrap"><strong>Data Workflow Tools</strong><p>Independent digital resources · Created with AI assistance.</p></div></footer></body></html>
