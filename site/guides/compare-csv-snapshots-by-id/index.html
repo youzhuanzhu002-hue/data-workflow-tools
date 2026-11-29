@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Compare two CSV snapshots by ID, not row order | Data Workflow Tools</title><meta name="description" content="When a CSV export is sorted differently or gains new records, comparing lines one by one can make unchanged records appear modified. Match records by a stable, unique identifier instead."><meta name="robots" content="index,follow"><link rel="canonical" href="https://data-workflow-tools.pages.dev/guides/compare-csv-snapshots-by-id/"><meta property="og:title" content="Compare two CSV snapshots by ID, not row order"><meta property="og:type" content="article"><meta property="og:url" content="https://data-workflow-tools.pages.dev/guides/compare-csv-snapshots-by-id/"><link rel="stylesheet" href="/style.css"></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap nav"><a class="brand" href="/"><span class="mark">DW</span> Data Workflow Tools</a><nav aria-label="Main"><a href="/#free">Free tools</a><a href="/#products">Products</a><a href="/#learn">Guides</a></nav></div></header><main id="main" class="wrap section reading"><article><h1>Compare two CSV snapshots by ID, not row order</h1>
+<p>When a CSV export is sorted differently or gains new records, comparing lines one by one can make unchanged records appear modified. Match records by a stable, unique identifier instead.</p>
+<h2>A reproducible example</h2>
+<p>Before:</p>
+<pre><code class="language-csv">id,status,amount
+001,open,20
+002,open,30
+003,closed,40
+</code></pre>
+<p>After:</p>
+<pre><code class="language-csv">id,status,amount
+003,closed,40
+001,closed,20
+004,open,50
+</code></pre>
+<p>Expected result: ID 001 changed status; 002 was removed; 003 is unchanged; 004 was added. A change in row order is not a change in value. Preserve ID strings, including leading zeros.</p>
+<h2>A free check before comparing</h2>
+<p>Use <a href="/tools/csv-preflight/">CSV Preflight</a> to inspect both exports locally. It reports record counts, inconsistent widths and blank-cell counts. It does not verify key uniqueness, so also check the chosen ID column for blanks or repeated values before matching.</p>
+<pre><code class="language-sh">python csv_preflight.py before.csv
+python csv_preflight.py after.csv
+</code></pre>
+<p>A repeated ID makes a one-to-one comparison ambiguous. Resolve the duplicate, or choose a genuinely unique composite key. Agree on exact versus normalized matching before comparison; do not silently trim text or convert identifiers to numbers.</p>
+<h2>Reconcile the results</h2>
+<p>For an exact one-to-one comparison with matching schemas, verify:</p>
+<ul>
+<li>Old record count = removed + changed + unchanged.</li>
+<li>New record count = added + changed + unchanged.</li>
+<li>The same key cannot belong to multiple result groups.</li>
+<li>Retain both original snapshots and the comparison report.</li>
+</ul>
+<p>For the example above, both row counts equal 3: 1 removed or added, 1 changed, and 1 unchanged.</p>
+<h2>Optional paid workflow</h2>
+<p>The same creator offers <a href="https://zhuanzhu.gumroad.com/l/afuwor?utm_source=website&utm_medium=guide&utm_campaign=csv_key_compare">CSV Key Compare</a>, an English Markdown kit with complete Python source, instructions and a JSON comparison report workflow. It requires Python 3.10+ and a terminal, not a GUI. For delivery documentation, see <a href="https://zhuanzhu.gumroad.com/l/psxtnv?utm_source=website&utm_medium=guide&utm_campaign=csv_key_compare">Data Handoff Field Kit</a>.</p>
+<p>These are commercial links, not required for the free checks described above. The data is synthetic. Prepared with AI assistance; independently verify important results.</p>
+</article><p><a href="/#learn">← All guides</a> · <a href="/tools/csv-preflight/">Free CSV checker</a> · <a href="/tools/margin-markup/">Free margin calculator</a></p></main><footer><div class="wrap"><strong>Data Workflow Tools</strong><p>Created with AI assistance. Examples are synthetic. Optional paid resources are sold by the same creator through Gumroad.</p></div></footer></body></html>

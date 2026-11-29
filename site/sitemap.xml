@@ -3,4 +3,11 @@
   <url><loc>https://data-workflow-tools.pages.dev/</loc></url>
   <url><loc>https://data-workflow-tools.pages.dev/tools/csv-preflight/</loc></url>
   <url><loc>https://data-workflow-tools.pages.dev/tools/margin-markup/</loc></url>
+  <url><loc>https://data-workflow-tools.pages.dev/guides/check-csv-before-merging/</loc></url>
+  <url><loc>https://data-workflow-tools.pages.dev/guides/compare-csv-snapshots-by-id/</loc></url>
+  <url><loc>https://data-workflow-tools.pages.dev/guides/validate-csv-with-rules/</loc></url>
+  <url><loc>https://data-workflow-tools.pages.dev/guides/fixed-price-quote-margin/</loc></url>
+  <url><loc>https://data-workflow-tools.pages.dev/guides/data-handoff-sample/</loc></url>
+  <url><loc>https://data-workflow-tools.pages.dev/guides/scope-change-sample/</loc></url>
+  <url><loc>https://data-workflow-tools.pages.dev/guides/experiment-traceability-sample/</loc></url>
 </urlset>

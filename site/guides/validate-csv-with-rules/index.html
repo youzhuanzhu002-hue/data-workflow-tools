@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Validate a CSV with explicit rules before delivery | Data Workflow Tools</title><meta name="description" content="A CSV with equal-width rows can still contain repeated identifiers, missing required values or out-of-range measurements. Separate structural validation from business-rule validation."><meta name="robots" content="index,follow"><link rel="canonical" href="https://data-workflow-tools.pages.dev/guides/validate-csv-with-rules/"><meta property="og:title" content="Validate a CSV with explicit rules before delivery"><meta property="og:type" content="article"><meta property="og:url" content="https://data-workflow-tools.pages.dev/guides/validate-csv-with-rules/"><link rel="stylesheet" href="/style.css"></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap nav"><a class="brand" href="/"><span class="mark">DW</span> Data Workflow Tools</a><nav aria-label="Main"><a href="/#free">Free tools</a><a href="/#products">Products</a><a href="/#learn">Guides</a></nav></div></header><main id="main" class="wrap section reading"><article><h1>Validate a CSV with explicit rules before delivery</h1>
+<p>A CSV with equal-width rows can still contain repeated identifiers, missing required values or out-of-range measurements. Separate structural validation from business-rule validation.</p>
+<h2>Worked example</h2>
+<pre><code class="language-csv">id,amount,status
+001,2,active
+001,4,closed
+,NaN,active
+short
+</code></pre>
+<p>Suppose each ID must be nonblank and unique, amount must be a finite decimal between 0 and 3 inclusive, and status must be exactly active. Write the rules down:</p>
+<pre><code class="language-json">{&quot;required&quot;:[&quot;id&quot;],&quot;unique&quot;:[&quot;id&quot;],&quot;decimal_ranges&quot;:{&quot;amount&quot;:[&quot;0&quot;,&quot;3&quot;]},&quot;allowed&quot;:{&quot;status&quot;:[&quot;active&quot;]}}
+</code></pre>
+<p>There are seven rule findings in this example: duplicate ID, out-of-range amount, disallowed status, missing required ID, blank unique ID, nonfinite amount, and inconsistent record width. Findings are not the number of distinct bad rows: several findings can refer to the same row. The malformed-width record must be reviewed separately rather than checked as if all fields were present.</p>
+<h2>A practical sequence</h2>
+<ol>
+<li>Keep the original CSV unchanged.</li>
+<li>Run the free <a href="/tools/csv-preflight/">CSV Preflight</a> to check widths and blank-cell counts.</li>
+<li>Agree on exact field names, whether case and whitespace matter, and which values are required.</li>
+<li>Validate uniqueness and allowed values, then finite decimal ranges. A blank numeric field is not necessarily invalid unless required.</li>
+<li>Keep the rule definitions and report together. Review exceptions before delivery.</li>
+</ol>
+<p>Use synthetic data for public examples and never include sensitive values in public issue reports. Structural and explicit rule checks cannot prove that data describes reality correctly.</p>
+<h2>Optional paid utility</h2>
+<p><a href="https://zhuanzhu.gumroad.com/l/zdogua?utm_source=website&utm_medium=guide&utm_campaign=csv_rules">CSV Rule Check</a> is a complete Python 3.10+ source-and-guide kit that implements the checks above and reports issue counts and example positions. It is a local command-line tool delivered as English Markdown, not a graphical application. It does not implement composite uniqueness or cross-file rules.</p>
+<p><a href="https://zhuanzhu.gumroad.com/l/psxtnv?utm_source=website&utm_medium=guide&utm_campaign=csv_rules">Data Handoff Field Kit</a> provides editable manual delivery and reconciliation templates.</p>
+<p>If you also need merging and key-based comparison, the <a href="https://zhuanzhu.gumroad.com/l/sfscjf?utm_source=website&utm_medium=guide&utm_campaign=csv_bundle">CSV Data Workflow Bundle</a> combines four existing products. It includes separate browser, Python and documentation tools, not a unified app.</p>
+<p>Both are optional commercial links from the same creator. The worked example and free structural checker require no purchase. Prepared with AI assistance; independently verify important results.</p>
+</article><p><a href="/#learn">← All guides</a> · <a href="/tools/csv-preflight/">Free CSV checker</a> · <a href="/tools/margin-markup/">Free margin calculator</a></p></main><footer><div class="wrap"><strong>Data Workflow Tools</strong><p>Created with AI assistance. Examples are synthetic. Optional paid resources are sold by the same creator through Gumroad.</p></div></footer></body></html>

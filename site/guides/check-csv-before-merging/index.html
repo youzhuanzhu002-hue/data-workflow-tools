@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How to check a CSV before merging it | Data Workflow Tools</title><meta name="description" content="A CSV can open in a spreadsheet and still have inconsistent record widths, missing cells or duplicate header names. Before combining datasets, use a structural check to identify these problems without sending your data to an external service."><meta name="robots" content="index,follow"><link rel="canonical" href="https://data-workflow-tools.pages.dev/guides/check-csv-before-merging/"><meta property="og:title" content="How to check a CSV before merging it"><meta property="og:type" content="article"><meta property="og:url" content="https://data-workflow-tools.pages.dev/guides/check-csv-before-merging/"><link rel="stylesheet" href="/style.css"></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap nav"><a class="brand" href="/"><span class="mark">DW</span> Data Workflow Tools</a><nav aria-label="Main"><a href="/#free">Free tools</a><a href="/#products">Products</a><a href="/#learn">Guides</a></nav></div></header><main id="main" class="wrap section reading"><article><h1>How to check a CSV before merging it</h1>
+<p>A CSV can open in a spreadsheet and still have inconsistent record widths, missing cells or duplicate header names. Before combining datasets, use a structural check to identify these problems without sending your data to an external service.</p>
+<h2>1. Download the free tool</h2>
+<p>Get <a href="/tools/csv-preflight/">csv_preflight.py</a> and <a href="/examples/preflight.csv">example.csv</a>. Install Python 3.10 or newer if needed. Open a terminal in the folder containing both files.</p>
+<p>Run:</p>
+<pre><code class="language-sh">python csv_preflight.py example.csv
+</code></pre>
+<p>The included example intentionally contains an uneven record. The expected JSON report is:</p>
+<pre><code class="language-json">{
+  &quot;columns&quot;: 3,
+  &quot;data_records&quot;: 4,
+  &quot;inconsistent_width_records&quot;: 1,
+  &quot;matching_width_records&quot;: 3,
+  &quot;blank_values_by_column_position&quot;: [0, 0, 1],
+  &quot;structure_check&quot;: &quot;review&quot;
+}
+</code></pre>
+<h2>2. Interpret the result</h2>
+<ul>
+<li>The header defines three columns.</li>
+<li>Four logical data records follow the header.</li>
+<li>One record has a different number of fields. Review it in the original file before merging.</li>
+<li>One cell in the third column of the three matching-width records is empty. The uneven record is not included in the blank counts.</li>
+<li>An exit code of 1 means review is required; 0 means no uneven widths were found; 2 indicates an input error.</li>
+</ul>
+<h2>3. Check your own file</h2>
+<p>Keep the source file unchanged while inspecting it.</p>
+<pre><code class="language-sh">python csv_preflight.py your-data.csv
+</code></pre>
+<p>The free tool requires UTF-8 comma-delimited input with a header and accepts at most 10 MB and 500 columns, subject to Python&#39;s default CSV field-size limit. It reports counts, not cell values or header names. A consistent structure does not establish correctness, unique keys or compliance.</p>
+<h2>4. Choose the next workflow</h2>
+<p>For merging multiple CSVs, keep the originals and check the expected output row count. Decide explicitly whether repeated records should be retained or removed. When comparing two snapshots, choose a stable unique key rather than relying on row order.</p>
+<p>If you need more than the free structural check, the same creator sells <a href="https://zhuanzhu.gumroad.com/l/aevqlb?utm_source=website&utm_medium=guide&utm_campaign=csv_preflight">CSV Merge &amp; Audit</a> for local browser-based merging and exact deduplication (Windows Chrome/Edge target), and <a href="https://zhuanzhu.gumroad.com/l/afuwor?utm_source=website&utm_medium=guide&utm_campaign=csv_preflight">CSV Key Compare</a> as a Python source-and-guide kit. These are optional paid products; no purchase is needed to use the free checker.</p>
+<p>The example is synthetic, and this guide was prepared with AI assistance. Do not post confidential CSV data in public issue reports.</p>
+</article><p><a href="/#learn">← All guides</a> · <a href="/tools/csv-preflight/">Free CSV checker</a> · <a href="/tools/margin-markup/">Free margin calculator</a></p></main><footer><div class="wrap"><strong>Data Workflow Tools</strong><p>Created with AI assistance. Examples are synthetic. Optional paid resources are sold by the same creator through Gumroad.</p></div></footer></body></html>

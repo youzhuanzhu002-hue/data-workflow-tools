@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Free sample — data handoff reconciliation | Data Workflow Tools</title><meta name="description" content="This is a standalone, simplified example for a fictional data delivery. It illustrates the type of workflow used by the paid Data Handoff Field Kit; it is not the complete kit or a compliance certificate."><meta name="robots" content="index,follow"><link rel="canonical" href="https://data-workflow-tools.pages.dev/guides/data-handoff-sample/"><meta property="og:title" content="Free sample — data handoff reconciliation"><meta property="og:type" content="article"><meta property="og:url" content="https://data-workflow-tools.pages.dev/guides/data-handoff-sample/"><link rel="stylesheet" href="/style.css"></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap nav"><a class="brand" href="/"><span class="mark">DW</span> Data Workflow Tools</a><nav aria-label="Main"><a href="/#free">Free tools</a><a href="/#products">Products</a><a href="/#learn">Guides</a></nav></div></header><main id="main" class="wrap section reading"><article><h1>Free sample — data handoff reconciliation</h1>
+<p>This is a standalone, simplified example for a fictional data delivery. It illustrates the type of workflow used by the paid Data Handoff Field Kit; it is not the complete kit or a compliance certificate.</p>
+<h2>Example</h2>
+<p>A delivery starts with 120 records. Five exact duplicates and two invalid records are excluded. The expected delivered count is 113. The observed count is 113.</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th align="right">Count</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Source</td>
+<td align="right">120</td>
+<td>Original export</td>
+</tr>
+<tr>
+<td>Exact duplicates excluded</td>
+<td align="right">5</td>
+<td>Duplicate report</td>
+</tr>
+<tr>
+<td>Other excluded records</td>
+<td align="right">2</td>
+<td>Exception register</td>
+</tr>
+<tr>
+<td>Expected delivered</td>
+<td align="right">113</td>
+<td>120 − 5 − 2</td>
+</tr>
+<tr>
+<td>Observed delivered</td>
+<td align="right">113</td>
+<td>Output CSV count</td>
+</tr>
+<tr>
+<td>Difference</td>
+<td align="right">0</td>
+<td>Observed − expected</td>
+</tr>
+</tbody></table>
+<p>The exclusion categories must be mutually exclusive for this equation. If they overlap, reconcile using unique record identifiers. Matching counts do not establish content correctness.</p>
+<h2>Copy-ready reconciliation record</h2>
+<table>
+<thead>
+<tr>
+<th align="right">Source count</th>
+<th align="right">Duplicate exclusions</th>
+<th align="right">Other exclusions</th>
+<th align="right">Expected output</th>
+<th align="right">Observed output</th>
+<th align="right">Difference</th>
+<th>Evidence reference</th>
+<th>Reviewer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+<p>Before delivery, preserve the source, confirm the output schema, record exclusions, and review the remaining exceptions. Use fictional or non-sensitive data in any public examples.</p>
+<p>Optional commercial companion: <a href="https://zhuanzhu.gumroad.com/l/psxtnv?utm_source=website&utm_medium=sample&utm_campaign=handoff_sample">Data Handoff Field Kit</a> includes the broader release brief, file manifest, dictionary, QA checklist, exception log and handoff workflow in editable English Markdown. It is a manual toolkit. This sample works without a purchase.</p>
+<p>Created with AI assistance. This standalone sample may be copied for personal or internal work; it is not a redistribution license for the separate paid product.</p>
+</article><p><a href="/#learn">← All guides</a> · <a href="/tools/csv-preflight/">Free CSV checker</a> · <a href="/tools/margin-markup/">Free margin calculator</a></p></main><footer><div class="wrap"><strong>Data Workflow Tools</strong><p>Created with AI assistance. Examples are synthetic. Optional paid resources are sold by the same creator through Gumroad.</p></div></footer></body></html>

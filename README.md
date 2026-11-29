@@ -68,4 +68,6 @@ Created with AI assistance and tested using synthetic data. No customer data is 
 
 ## Website deployment
 
+Seven worked guides and sample records also have website HTML editions under `site/guides/`, linked from the home page and included in the sitemap. Regenerate with `node tools/build-guides.mjs` (Node.js and `marked` required only during generation). The static host serves the committed files without a build dependency. See [website acceptance evidence](docs/WEBSITE-QA-2026-11-29.md).
+
 The static site lives in [`site/`](site/). Deploy it using a commercial-compatible static host such as Cloudflare Pages, not GitHub Pages (which restricts commercial storefront hosting). Connect only this repository, production branch `main`, framework preset None, no build command, output directory `site`. Use the free plan and keep all payments on Gumroad. The site contains two local browser tools, ten current product listings and seven public guides/samples. It does not require server functions, payment collection, secrets, or a database. Cloudflare reported successful initial deployment at https://data-workflow-tools.pages.dev/ on 2026-11-28. Canonical and sitemap configuration are maintained in `site/`. Independent public reachability and browser interaction checks are required before claiming full live acceptance.

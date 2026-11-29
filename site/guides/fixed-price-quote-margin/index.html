@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fixed-price freelance quotes: distinguish margin from markup | Data Workflow Tools</title><meta name="description" content="A quote should cover your estimated labor and other costs, not just the visible transaction fee. This worked example uses a hypothetical single currency and a simplified proportional plus fixed fee."><meta name="robots" content="index,follow"><link rel="canonical" href="https://data-workflow-tools.pages.dev/guides/fixed-price-quote-margin/"><meta property="og:title" content="Fixed-price freelance quotes: distinguish margin from markup"><meta property="og:type" content="article"><meta property="og:url" content="https://data-workflow-tools.pages.dev/guides/fixed-price-quote-margin/"><link rel="stylesheet" href="/style.css"></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap nav"><a class="brand" href="/"><span class="mark">DW</span> Data Workflow Tools</a><nav aria-label="Main"><a href="/#free">Free tools</a><a href="/#products">Products</a><a href="/#learn">Guides</a></nav></div></header><main id="main" class="wrap section reading"><article><h1>Fixed-price freelance quotes: distinguish margin from markup</h1>
+<p>A quote should cover your estimated labor and other costs, not just the visible transaction fee. This worked example uses a hypothetical single currency and a simplified proportional plus fixed fee.</p>
+<h2>Example</h2>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th align="right">Amount</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>10 hours at an internal cost of $20/hour</td>
+<td align="right">$200</td>
+</tr>
+<tr>
+<td>Direct expense</td>
+<td align="right">$30</td>
+</tr>
+<tr>
+<td>Contingency, 10% of base cost</td>
+<td align="right">$23</td>
+</tr>
+<tr>
+<td>Total cost budget</td>
+<td align="right">$253</td>
+</tr>
+<tr>
+<td>Transaction fee</td>
+<td align="right">10% of sale price plus $0.50</td>
+</tr>
+<tr>
+<td>Target profit margin</td>
+<td align="right">20% of sale price</td>
+</tr>
+</tbody></table>
+<p>With price P, estimated profit is P − 253 − (0.10P + 0.50).</p>
+<p>To target a margin of 20%, require P − 253 − (0.10P + 0.50) ≥ 0.20P.</p>
+<p>Therefore P ≥ 253.50 / 0.70, approximately $362.142857. Rounding up to cents gives $362.15 before considering fee-rounding rules. If the fee is rounded upward to cents, the fee is $36.72 and the profit is $72.43, exactly 20% of $362.15.</p>
+<h2>Free interactive calculator</h2>
+<p>Download <a href="/tools/margin-markup/">Margin vs. Markup Calculator</a> and open the HTML locally in a browser. Enter the total cost and selling price to check gross profit, margin and markup; include any known fees in your cost. The free calculator does not estimate fees automatically or solve for a target price.</p>
+<h2>Do not confuse markup and margin</h2>
+<p>A 20% markup on $253 is $303.60. The illustrative fee would be $30.86 if rounded upward, leaving $19.74 profit, only about 6.50% of the sale price.</p>
+<p>For a real quote, check the provider&#39;s actual rounding, fee basis, currency and tax treatment, and allow for refunds or extra work. A projected margin is not a guarantee of realized profit.</p>
+<h2>Control scope before sending the quote</h2>
+<p>Write down the deliverables, acceptance criteria and included revision allowance. If a later request changes the scope, calculate the extra cost and obtain agreement before continuing.</p>
+<p>Optional paid companion: <a href="https://zhuanzhu.gumroad.com/l/ihnxdf?utm_source=website&utm_medium=guide&utm_campaign=quote_margin">Scope Change Decision Kit</a>, an editable English Markdown set of project change templates and communication examples.</p>
+<p>Optional paid calculator: <a href="https://zhuanzhu.gumroad.com/l/lfils?utm_source=website&utm_medium=guide&utm_campaign=quote_margin">Fixed-Price Quote Calculator</a>, a Python source-and-guide kit for conservative cent-rounded estimates. The calculator reserves one extra cent before division, so its worked example returns $362.16 rather than the simple lower bound of $362.15 above.</p>
+<p>If both paid workflows are useful to you, the <a href="https://zhuanzhu.gumroad.com/l/thofo?utm_source=website&utm_medium=guide&utm_campaign=freelancer_bundle">Freelancer Pricing &amp; Scope Bundle</a> contains the quote calculator source and scope-change templates for $9.99. The free calculator above remains independently usable.</p>
+<p>These links are commercial; the calculation above is free. This is a synthetic operational example, not financial, tax or legal advice. Prepared with AI assistance.</p>
+</article><p><a href="/#learn">← All guides</a> · <a href="/tools/csv-preflight/">Free CSV checker</a> · <a href="/tools/margin-markup/">Free margin calculator</a></p></main><footer><div class="wrap"><strong>Data Workflow Tools</strong><p>Created with AI assistance. Examples are synthetic. Optional paid resources are sold by the same creator through Gumroad.</p></div></footer></body></html>
